@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these data or scripts, please cite the article below and the source database (Collins et al. 2008)."
+title: "Physics-informed GEP for deep-beam shear: data and analysis"
+authors:
+  - family-names: Murphy
+    given-names: Jacob Dylan
+  - family-names: German Paal
+    given-names: Stephanie
+license: BSD-3-Clause
+preferred-citation:
+  type: article
+  title: "Interpretable Physics Informed Machine Learning for Deep Concrete Beam Shear Feature Interaction Discovery"
+  authors:
+    - family-names: Murphy
+      given-names: Jacob Dylan
+    - family-names: German Paal
+      given-names: Stephanie
+  journal: "Journal of Structural Engineering"
+  notes: "Under review (STENG-17333)"

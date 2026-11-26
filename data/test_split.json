@@ -1,0 +1,41 @@
+{
+ "seed": 20261117,
+ "candidates": 150000,
+ "target_fraction": 0.2,
+ "kept_in_dev": [
+  26
+ ],
+ "test_studies": [
+  4,
+  12,
+  14,
+  16,
+  18,
+  31,
+  47,
+  51,
+  53,
+  56,
+  58,
+  67,
+  71,
+  74,
+  77,
+  87,
+  90,
+  91,
+  92,
+  100,
+  109,
+  113
+ ],
+ "n_test_studies": 22,
+ "n_test": 108,
+ "n_dev": 438,
+ "n_dev_studies": 37,
+ "mean_KS": 0.16583516545464794,
+ "max_KS": 0.24023338406900058,
+ "test_specimens_outside_dev_range": 0,
+ "uniform_load_share_dev": 0.13470319634703196,
+ "uniform_load_share_test": 0.12037037037037036
+}

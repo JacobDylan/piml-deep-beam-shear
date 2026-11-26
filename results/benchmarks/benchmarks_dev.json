@@ -1,0 +1,245 @@
+{
+ "code": {
+  "ACI 22.5.5.1(a)": {
+   "R2": -0.24347672190970737,
+   "MAE": 155.73938019442164,
+   "RMSE": 215.5923716738245,
+   "ratio_mean": 0.3892369785041605,
+   "ratio_cov": 0.5950827130661986,
+   "unsafe": 1.82648401826484,
+   "very_conservative": 86.5296803652968
+  },
+  "ACI 22.5.5.1(a), no sqrt(fc) limit": {
+   "R2": -0.23488045297242643,
+   "MAE": 155.3095898208044,
+   "RMSE": 214.84587433879454,
+   "ratio_mean": 0.39074612232926037,
+   "ratio_cov": 0.5927168765861179,
+   "unsafe": 1.82648401826484,
+   "very_conservative": 86.3013698630137
+  },
+  "ACI 22.5.5.1(c)": {
+   "R2": -0.49596239034221545,
+   "MAE": 173.0143430178578,
+   "RMSE": 236.46937193188538,
+   "ratio_mean": 0.3406720863604544,
+   "ratio_cov": 0.49303461885232136,
+   "unsafe": 0.0,
+   "very_conservative": 95.4337899543379
+  },
+  "CSA A23.3-24 sectional": {
+   "R2": -0.5630337576357756,
+   "MAE": 177.1441149681025,
+   "RMSE": 241.71229349078146,
+   "ratio_mean": 0.3173572439671415,
+   "ratio_cov": 0.616230745121878,
+   "unsafe": 0.45662100456621,
+   "very_conservative": 92.00913242009132
+  },
+  "ACI 318-19 strut-and-tie": {
+   "R2": 0.43306708882384903,
+   "MAE": 104.23816683689662,
+   "RMSE": 145.572853418646,
+   "ratio_mean": 0.6419731857398823,
+   "ratio_cov": 0.415103554096801,
+   "unsafe": 10.045662100456621,
+   "very_conservative": 63.4703196347032
+  },
+  "Megahed (2024a) Eq. 2": {
+   "R2": 0.5734941123353929,
+   "MAE": 76.88207037911911,
+   "RMSE": 126.26328251448034,
+   "ratio_mean": 1.235223706796674,
+   "ratio_cov": 0.32328778220755106,
+   "unsafe": 67.12328767123287,
+   "very_conservative": 2.968036529680365
+  }
+ },
+ "cv": {
+  "PIML least squares": {
+   "mean": {
+    "R2": 0.739902739386803,
+    "MAE": 71.07419467681511,
+    "RMSE": 98.58575871559496,
+    "ratio_mean": 1.2877756521760075,
+    "ratio_cov": 0.47764887293513836,
+    "unsafe": 61.62100456621003,
+    "very_conservative": 9.429223744292235
+   },
+   "sd": {
+    "R2": 0.009753887056843675,
+    "MAE": 1.2527797200259414,
+    "RMSE": 1.8426928455375469,
+    "ratio_mean": 0.00937457614184232,
+    "ratio_cov": 0.007621537667609049,
+    "unsafe": 0.8367925118662682,
+    "very_conservative": 0.8545986020474764
+   }
+  },
+  "PIML relative error": {
+   "mean": {
+    "R2": 0.5411113513737521,
+    "MAE": 86.64569395500747,
+    "RMSE": 130.94868234793438,
+    "ratio_mean": 0.854245581745342,
+    "ratio_cov": 0.4625395651353072,
+    "unsafe": 26.39269406392694,
+    "very_conservative": 38.74429223744293
+   },
+   "sd": {
+    "R2": 0.017061311452050816,
+    "MAE": 1.5828787675248324,
+    "RMSE": 2.4263241250086987,
+    "ratio_mean": 0.008878270122812473,
+    "ratio_cov": 0.009862176455451713,
+    "unsafe": 0.5402812587305579,
+    "very_conservative": 1.0437561142157488
+   }
+  },
+  "Random forest": {
+   "mean": {
+    "R2": 0.5803747804471351,
+    "MAE": 78.51408869606789,
+    "RMSE": 125.10738894066328,
+    "ratio_mean": 1.1497633109770493,
+    "ratio_cov": 0.5016534018191631,
+    "unsafe": 51.59817351598174,
+    "very_conservative": 14.908675799086756
+   },
+   "sd": {
+    "R2": 0.04209078308390377,
+    "MAE": 4.000889228745943,
+    "RMSE": 6.088641193919674,
+    "ratio_mean": 0.027339144933402264,
+    "ratio_cov": 0.028179344223323733,
+    "unsafe": 3.420426948895624,
+    "very_conservative": 2.095404552340938
+   }
+  },
+  "Gradient-boosted trees": {
+   "mean": {
+    "R2": 0.67200552425979,
+    "MAE": 69.01195698451588,
+    "RMSE": 110.65691723562217,
+    "ratio_mean": 0.994729237348382,
+    "ratio_cov": 0.46126128349739837,
+    "unsafe": 42.73972602739726,
+    "very_conservative": 17.831050228310502
+   },
+   "sd": {
+    "R2": 0.024224737693121896,
+    "MAE": 3.287415461040596,
+    "RMSE": 4.108647526859875,
+    "ratio_mean": 0.02791256643380455,
+    "ratio_cov": 0.03560836693101052,
+    "unsafe": 4.449029140077957,
+    "very_conservative": 2.1020277361504855
+   }
+  },
+  "Neural network": {
+   "mean": {
+    "R2": 0.6702199906221601,
+    "MAE": 63.21038714525903,
+    "RMSE": 109.54631420115761,
+    "ratio_mean": 1.033904342772103,
+    "ratio_cov": 0.3527219063936222,
+    "unsafe": 48.47031963470319,
+    "very_conservative": 12.488584474885844
+   },
+   "sd": {
+    "R2": 0.12444786782284836,
+    "MAE": 7.268650133655124,
+    "RMSE": 19.046520432797937,
+    "ratio_mean": 0.02785137246537067,
+    "ratio_cov": 0.05834911299393149,
+    "unsafe": 3.1249732130746164,
+    "very_conservative": 3.659383635643439
+   }
+  }
+ },
+ "ml_params": {
+  "Random forest": {
+   "{\"max_features\": 0.33, \"min_samples_leaf\": 1}": 23,
+   "{\"max_features\": 0.66, \"min_samples_leaf\": 1}": 16,
+   "{\"max_features\": 1.0, \"min_samples_leaf\": 1}": 5,
+   "{\"max_features\": 0.33, \"min_samples_leaf\": 5}": 2,
+   "{\"max_features\": 0.33, \"min_samples_leaf\": 3}": 2,
+   "{\"max_features\": 0.66, \"min_samples_leaf\": 3}": 2
+  },
+  "Gradient-boosted trees": {
+   "{\"learning_rate\": 0.03, \"max_depth\": 2, \"n_estimators\": 1000}": 12,
+   "{\"learning_rate\": 0.03, \"max_depth\": 3, \"n_estimators\": 1000}": 7,
+   "{\"learning_rate\": 0.03, \"max_depth\": 2, \"n_estimators\": 200}": 6,
+   "{\"learning_rate\": 0.03, \"max_depth\": 2, \"n_estimators\": 500}": 6,
+   "{\"learning_rate\": 0.1, \"max_depth\": 3, \"n_estimators\": 500}": 5,
+   "{\"learning_rate\": 0.1, \"max_depth\": 2, \"n_estimators\": 500}": 3,
+   "{\"learning_rate\": 0.03, \"max_depth\": 3, \"n_estimators\": 500}": 3,
+   "{\"learning_rate\": 0.1, \"max_depth\": 2, \"n_estimators\": 200}": 2,
+   "{\"learning_rate\": 0.1, \"max_depth\": 2, \"n_estimators\": 1000}": 2,
+   "{\"learning_rate\": 0.1, \"max_depth\": 3, \"n_estimators\": 1000}": 2,
+   "{\"learning_rate\": 0.1, \"max_depth\": 3, \"n_estimators\": 200}": 1,
+   "{\"learning_rate\": 0.03, \"max_depth\": 3, \"n_estimators\": 200}": 1
+  },
+  "Neural network": {
+   "{\"regressor__mlpregressor__alpha\": 10.0, \"regressor__mlpregressor__hidden_layer_sizes\": [32, 16]}": 19,
+   "{\"regressor__mlpregressor__alpha\": 10.0, \"regressor__mlpregressor__hidden_layer_sizes\": [16]}": 12,
+   "{\"regressor__mlpregressor__alpha\": 30.0, \"regressor__mlpregressor__hidden_layer_sizes\": [32, 16]}": 5,
+   "{\"regressor__mlpregressor__alpha\": 30.0, \"regressor__mlpregressor__hidden_layer_sizes\": [8]}": 4,
+   "{\"regressor__mlpregressor__alpha\": 10.0, \"regressor__mlpregressor__hidden_layer_sizes\": [8]}": 4,
+   "{\"regressor__mlpregressor__alpha\": 30.0, \"regressor__mlpregressor__hidden_layer_sizes\": [16]}": 4,
+   "{\"regressor__mlpregressor__alpha\": 100.0, \"regressor__mlpregressor__hidden_layer_sizes\": [16]}": 1,
+   "{\"regressor__mlpregressor__alpha\": 1.0, \"regressor__mlpregressor__hidden_layer_sizes\": [32, 16]}": 1
+  }
+ },
+ "grids": {
+  "Random forest": {
+   "max_features": [
+    0.33,
+    0.66,
+    1.0
+   ],
+   "min_samples_leaf": [
+    1,
+    3,
+    5
+   ]
+  },
+  "Gradient-boosted trees": {
+   "n_estimators": [
+    200,
+    500,
+    1000
+   ],
+   "learning_rate": [
+    0.03,
+    0.1
+   ],
+   "max_depth": [
+    2,
+    3
+   ]
+  },
+  "Neural network": {
+   "regressor__mlpregressor__hidden_layer_sizes": [
+    [
+     8
+    ],
+    [
+     16
+    ],
+    [
+     32,
+     16
+    ]
+   ],
+   "regressor__mlpregressor__alpha": [
+    0.1,
+    1.0,
+    10.0,
+    30.0,
+    100.0
+   ]
+  }
+ },
+ "sklearn": "1.9.1"
+}
