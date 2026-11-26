@@ -1,5 +1,5 @@
-rebuild/
-figures/
+/rebuild/
+/figures/
 __pycache__/
 *.pyc
 results/**/log.txt
