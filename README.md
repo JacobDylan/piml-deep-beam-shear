@@ -48,17 +48,18 @@ The injected term is V_c = 0.17 √f'c b_w d (N, MPa, mm), and the fitness is th
 
 | Paper | Source |
 |---|---|
-| Table 1, Fig. 1 | `data/deep_beam_dataset.xlsx` (sheets `table1`, `filtering`); `scripts/01_build_dataset.py`, `scripts/figures/fig_dataset_flowchart.py` |
+| Table 1, Fig. 1 | `data/deep_beam_dataset.xlsx` (sheets `table1`, `filtering`); `scripts/01_build_dataset.py` |
 | Supplemental Tables S1–S2 (studies and split) | `data/deep_beam_dataset.xlsx` (sheets `studies`, `split_balance`); `scripts/02_make_split.py` |
 | Tables 2–3 (GEP settings) | `runs/*/report.html` |
-| Fig. 4 | `results/tallies/{piml,baseline}/performance_per_run.csv`; `scripts/figures/fig_r2_data_availability.py` |
-| Figs. 5–6 | `scripts/figures/fig_ag_distribution.py`, `fig_vu_vs_ag.py` |
-| Tables 4, 6, 12, 13; Fig. 7; Supplemental Data S1 | `results/tallies/`; `scripts/06_tally_terms.py`, `scripts/10_supplemental_data.py`, `scripts/figures/fig_feature_frequency.py` |
-| Table 7, Fig. 8 (calibration) | `results/calibration/`; `scripts/07_fit_equation.py`, `scripts/figures/fig_fit_residuals.py` |
+| Figs. 1–9 | `scripts/figures/make_figures.py` (all figures, at print size; Figs. 2–3 are schematic diagrams) |
+| Fig. 4 | `results/tallies/{piml,baseline}/performance_per_run.csv` |
+| Tables 4, 6, 12, 13; Fig. 7; Supplemental Data S1 | `results/tallies/`; `scripts/06_tally_terms.py`, `scripts/10_supplemental_data.py` |
+| Table 7, Fig. 8 (calibration) | `results/calibration/`; `scripts/07_fit_equation.py` |
 | Tables 8, 10, 11 (benchmarks) | `results/benchmarks/`; `scripts/08_benchmarks.py` |
-| Table 9, Fig. 9 (held-out test studies) | `results/test_evaluation/`; `scripts/09_test_evaluation.py`, `scripts/figures/fig_test_scatter.py` |
+| Table 9, Fig. 9 (held-out test studies) | `results/test_evaluation/`; `scripts/09_test_evaluation.py` |
+| Table 14 (sensitivity of the aggregate-size term) | `results/aggregate_sensitivity/`; `scripts/11_aggregate_sensitivity.py` |
 
-Figures 2 and 3 are schematic diagrams and are not generated from data.
+Figures 2 and 3 are schematic diagrams; `make_figures.py` draws them but they contain no data.
 
 ## Reproducing
 

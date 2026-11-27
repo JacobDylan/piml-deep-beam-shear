@@ -37,31 +37,35 @@ COLORS["data"] = "#6F8FAE"
 COLORS["highlight"] = COLORS["baseline"]
 COLORS["mean_line"] = COLORS["vc"]
 
-FIGSIZE_1COL = (6.0, 4.2)   # single-column journal figure
-FIGSIZE_WIDE = (7.5, 4.2)   # wide/2-column figure
+# ASCE print widths: single column 3.5 in, full width 7 in. Figures are drawn at their print
+# width so that the font sizes below are the printed sizes (9-10 pt; manuscript body text is 11 pt).
+W_COL = 3.5
+W_FULL = 6.5   # manuscript text width; prints at 7 in with ~8% enlargement
+FS = 9          # tick labels, legends, annotations
+FS_LABEL = 10   # axis labels, panel titles
 
 
 def apply_style():
     """Apply shared rcParams. Call once before plotting."""
     mpl.rcParams.update({
-        # --- Fonts ---
+        # --- Fonts (printed sizes; figures are drawn at print width) ---
         "font.family": "STIXGeneral",
         "mathtext.fontset": "stix",
-        "font.size": 11,
-        "axes.titlesize": 12,
-        "axes.labelsize": 12,
-        "xtick.labelsize": 10,
-        "ytick.labelsize": 10,
-        "legend.fontsize": 10,
+        "font.size": FS,
+        "axes.titlesize": FS_LABEL,
+        "axes.labelsize": FS_LABEL,
+        "xtick.labelsize": FS,
+        "ytick.labelsize": FS,
+        "legend.fontsize": FS,
 
         # --- Lines / markers ---
-        "lines.linewidth": 1.8,
-        "lines.markersize": 6,
-        "lines.markeredgewidth": 1.0,
+        "lines.linewidth": 1.3,
+        "lines.markersize": 4.5,
+        "lines.markeredgewidth": 0.8,
 
         # --- Axes ---
         "axes.edgecolor": "#333333",
-        "axes.linewidth": 0.9,
+        "axes.linewidth": 0.7,
         "axes.labelcolor": "#1A1A1A",
         "axes.spines.top": False,
         "axes.spines.right": False,
@@ -69,7 +73,7 @@ def apply_style():
 
         # --- Grid ---
         "grid.color": "#B0B0B0",
-        "grid.linewidth": 0.6,
+        "grid.linewidth": 0.5,
         "grid.linestyle": ":",
         "grid.alpha": 0.6,
 
@@ -81,15 +85,22 @@ def apply_style():
 
         # --- Legend ---
         "legend.frameon": False,
-        "legend.handlelength": 2.2,
-        "legend.borderaxespad": 0.5,
+        "legend.handlelength": 2.0,
+        "legend.borderaxespad": 0.4,
 
-        # --- Figure ---
+        # --- Figure: saved at exactly the drawn size (no tight bbox), embedded TrueType fonts ---
         "figure.dpi": 150,
-        "savefig.dpi": 300,
-        "savefig.bbox": "tight",
-        "savefig.pad_inches": 0.05,
+        "savefig.dpi": 600,
+        "savefig.bbox": "standard",
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
     })
+
+
+def save(fig, path_stem):
+    """Save a figure as vector PDF and 600-dpi PNG at its drawn (print) size."""
+    fig.savefig(f"{path_stem}.pdf")
+    fig.savefig(f"{path_stem}.png")
 
 
 def style_axes(ax, ygrid=True):
@@ -97,4 +108,4 @@ def style_axes(ax, ygrid=True):
     if ygrid:
         ax.yaxis.grid(True)
         ax.xaxis.grid(False)
-    ax.tick_params(length=4, width=0.9)
+    ax.tick_params(length=3, width=0.7)

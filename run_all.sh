@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproduce the data files, tallies, calibration, benchmarks, test evaluation, Supplemental Data S1 and figures.
+# Reproduce the data files, tallies, calibration, benchmarks, test evaluation, aggregate-size sensitivity, Supplemental Data S1 and figures.
 # usage: bash run_all.sh            (all steps; the benchmarks take roughly 30 minutes)
 #        bash run_all.sh --skip-benchmarks
 set -euo pipefail
@@ -51,13 +51,10 @@ $PY $SC/09_test_evaluation.py $M/dev_shear.xlsx $M/test_shear.xlsx $RES/calibrat
 echo "== 10: Supplemental Data S1"
 $PY $SC/10_supplemental_data.py $RES/Supplemental_Data_S1_GEP_term_tallies.xlsx $RES/tallies
 
-echo "== figures"
-F=$SC/figures
-$PY $F/fig_dataset_flowchart.py figures
-$PY $F/fig_r2_data_availability.py $RES/tallies/piml/performance_per_run.csv $RES/tallies/baseline/performance_per_run.csv figures/r2_data_availability.png
-$PY $F/fig_ag_distribution.py $D/deep_beam_dataset.xlsx figures
-$PY $F/fig_vu_vs_ag.py $D/deep_beam_dataset.xlsx figures
-$PY $F/fig_feature_frequency.py $RES/tallies/piml/term_occurrences.csv figures/feature_frequency.png
-$PY $F/fig_fit_residuals.py $RES/calibration figures/fit_residuals.png
-$PY $F/fig_test_scatter.py $M/test_shear.xlsx $RES/calibration/fit_results.json figures/test_scatter.png > /dev/null
+echo "== 11: sensitivity of the aggregate-size term (Table 14)"
+mkdir -p $RES/aggregate_sensitivity
+$PY $SC/11_aggregate_sensitivity.py $M/dev_shear.xlsx $M/test_shear.xlsx $RES/tallies/piml/term_occurrences.csv $RES/aggregate_sensitivity/aggregate_sensitivity.json > /dev/null
+
+echo "== figures (Figs. 1-9 at print size)"
+$PY $SC/figures/make_figures.py . figures
 echo "done"
