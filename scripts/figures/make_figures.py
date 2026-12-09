@@ -140,7 +140,7 @@ axes[0, 1].legend(loc="upper left", ncol=2, columnspacing=1.0)
 fig.tight_layout(pad=0.3, h_pad=0.8, w_pad=0.6)
 save(fig, out(4)); plt.close(fig)
 
-# ------------------------------------------------------------------ Fig 5: aggregate-size distribution (single column)
+# ------------------------------------------------------------------ Fig S1 (Supplemental Materials): aggregate-size distribution (single column)
 df = pd.read_excel(f"{REPO}/data/deep_beam_dataset.xlsx", sheet_name="deep_beams")
 df = df[df["Primary_set"] == 1].reset_index(drop=True)
 fig, ax = plt.subplots(figsize=(W_COL, 2.6))
@@ -153,9 +153,9 @@ ax.text(20.5, ax.get_ylim()[1] * 0.9, "20 mm", fontsize=FS, color=T)
 ax.set_xlabel("Maximum aggregate size, $a_g$ (mm)"); ax.set_ylabel("Number of specimens")
 style_axes(ax)
 fig.tight_layout(pad=0.3)
-save(fig, out(5)); plt.close(fig)
+save(fig, out("S1")); plt.close(fig)
 
-# ------------------------------------------------------------------ Fig 6: Vu and normalized stress vs ag (full width, two panels)
+# ------------------------------------------------------------------ Fig 5: Vu and normalized stress vs ag (full width, two panels)
 df["v_norm"] = (df["Vu"] * 1000) / (df["bw"] * df["d"] * np.sqrt(df["fc"]))
 cnt = df.groupby("ag").size(); agv = sorted(cnt.index)
 fig, axes = plt.subplots(1, 2, figsize=(W_FULL, 3.1))
@@ -171,10 +171,10 @@ for ax, (col, ylab, sc, tag) in zip(axes, [("Vu", "Shear strength, $V_u$ (kN)", 
     ax.set_ylim(0, top * 1.08)
     style_axes(ax)
 fig.tight_layout(pad=0.3, w_pad=1.2)
-save(fig, out(6)); plt.close(fig)
-pd.Series(cnt).to_csv(os.path.join(OUT, "Fig6_counts_per_ag.csv"))
+save(fig, out(5)); plt.close(fig)
+pd.Series(cnt).to_csv(os.path.join(OUT, "Fig5_counts_per_ag.csv"))
 
-# ------------------------------------------------------------------ Fig 7: feature frequency (full width)
+# ------------------------------------------------------------------ Fig 6: feature frequency (full width)
 O = pd.read_csv(f"{REPO}/results/tallies/piml/term_occurrences.csv")
 O = O[O.merged_nv >= 2].copy(); O["feat"] = O.merged.replace({"fc/a_d^2": "fc/a_d"})
 feats = [("d/a_d", r"$x_1 = d/(a/d)$", COLORS["x1"]), ("fc/a_d", r"$x_2 = f^{\prime}_c/(a/d)$", COLORS["x2"]),
@@ -202,9 +202,9 @@ for ax, (f, lab, c) in zip(axes, feats):
 axes[0].text(len(levels) - 0.35, -0.9, "levels", ha="left", va="center", fontsize=FS)
 axes[-1].set_xlabel("Training data, % of development pool")
 fig.tight_layout(pad=0.3, h_pad=0.6)
-save(fig, out(7)); plt.close(fig)
+save(fig, out(6)); plt.close(fig)
 
-# ------------------------------------------------------------------ Fig 8: cross-validated ratio vs variables (full width)
+# ------------------------------------------------------------------ Fig 7: cross-validated ratio vs variables (full width)
 FIT = f"{REPO}/results/calibration"
 ls_ = pd.read_csv(f"{FIT}/dev_predictions_ls.csv"); rel = pd.read_csv(f"{FIT}/dev_predictions_rel.csv")
 d = ls_.copy(); d["r_vc"] = d.Vc / d.Vu; d["r_ls"] = ls_.V_cv / ls_.Vu; d["r_rel"] = rel.V_cv / rel.Vu
@@ -233,9 +233,9 @@ for ax in axes[:, 0]:
 h, l = axes[0, 0].get_legend_handles_labels()
 fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0), columnspacing=1.5)
 fig.tight_layout(pad=0.3, h_pad=0.8, w_pad=0.5, rect=(0, 0, 1, 0.94))
-save(fig, out(8)); plt.close(fig)
+save(fig, out(7)); plt.close(fig)
 
-# ------------------------------------------------------------------ Fig 9: held-out test scatter (full width)
+# ------------------------------------------------------------------ Fig 8: held-out test scatter (full width)
 t = pd.read_excel(f"{REPO}/data/model_files/test_shear.xlsx"); fit = json.load(open(f"{FIT}/fit_results.json"))
 y = t.Vu.to_numpy(); vc = (0.17 * np.sqrt(t.fc) * t.bw * t.d / 1000).to_numpy()
 X = np.c_[t.d / t["a/d"], t.fc / t["a/d"], t.d * t.pw / t.ag]
@@ -256,5 +256,5 @@ for ax, pan, tag in zip(axes, pans, "ab"):
     ax.legend(loc="upper left", handletextpad=0.2, borderaxespad=0.2, markerscale=1.3)
     ax.set_title(f"({tag})", loc="left"); style_axes(ax)
 fig.tight_layout(pad=0.3, w_pad=1.0)
-save(fig, out(9)); plt.close(fig)
+save(fig, out(8)); plt.close(fig)
 print("figures written to", OUT)
